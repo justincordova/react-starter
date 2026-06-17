@@ -1,69 +1,87 @@
-# React + TypeScript + Vite
+# React Starter
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A clean, modern starter template: **React 19 + TypeScript (strict) + Vite 7 + Tailwind CSS v4**, with Vitest + Testing Library, ESLint, and Prettier preconfigured.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+| Concern     | Choice                                           |
+| ----------- | ------------------------------------------------ |
+| Framework   | React 19                                         |
+| Language    | TypeScript 5.8 (strict)                          |
+| Build / dev | Vite 7 (`@vitejs/plugin-react`)                  |
+| Styling     | Tailwind CSS v4 (`@tailwindcss/vite`)            |
+| Testing     | Vitest + Testing Library + jsdom                 |
+| Linting     | ESLint 9 (flat config) + react-hooks             |
+| Formatting  | Prettier (integrated via eslint-config-prettier) |
 
-## Expanding the ESLint configuration
+## Getting started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Scripts
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+| Script                  | Description                              |
+| ----------------------- | ---------------------------------------- |
+| `npm run dev`           | Start the Vite dev server with HMR       |
+| `npm run build`         | Type-check (`tsc -b`) and build for prod |
+| `npm run preview`       | Preview the production build locally     |
+| `npm run lint`          | Lint with ESLint                         |
+| `npm run format`        | Format the codebase with Prettier        |
+| `npm run format:check`  | Check formatting without writing         |
+| `npm run typecheck`     | Type-check without emitting              |
+| `npm test`              | Run the test suite once                  |
+| `npm run test:watch`    | Run tests in watch mode                  |
+| `npm run test:coverage` | Run tests with a coverage report         |
 
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Project structure
+
+```
+src/
+├── App.tsx            # Root component
+├── main.tsx           # Entry point — mounts React to #root
+├── index.css          # Tailwind entry (@import "tailwindcss")
+├── components/        # Reusable UI components (e.g. Button.tsx)
+├── lib/               # Framework-agnostic helpers (e.g. cn.ts)
+├── test/              # Test setup (Vitest + Testing Library)
+└── assets/            # Static assets imported by code
+```
+
+### Suggested folders (add as the app grows)
+
+These aren't created yet to keep the template lean. Add them when you need them:
+
+- `pages/` — route-level components
+- `api/` — data-fetching clients and request functions
+- `store/` — global client state
+- `constants/` — shared constant values
+
+## Path alias
+
+`@/` resolves to `src/`, configured in both `vite.config.ts` and `tsconfig.app.json`:
+
+```ts
+import { Button } from '@/components/Button'
+import { cn } from '@/lib/cn'
+```
+
+## Recommended additions
+
+This starter intentionally omits routing, server-state, and global state so you can
+choose per project. Recommended modern pairings:
+
+- **Routing** — [TanStack Router](https://tanstack.com/router) (type-safe, file-based)
+- **Server state** — [TanStack Query](https://tanstack.com/query)
+- **Client state** — [Zustand](https://zustand-demo.pmnd.rs/)
+
+## Testing
+
+Tests live next to the code they cover (`*.test.ts` / `*.test.tsx`) and run on
+Vitest with a jsdom environment. Global setup (matchers + auto-cleanup) is in
+`src/test/setup.ts`.
+
+```bash
+npm test
 ```
