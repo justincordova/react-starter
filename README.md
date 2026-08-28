@@ -1,42 +1,47 @@
 # React Starter
 
-A clean, modern starter template: **React 19 + TypeScript (strict) + Vite 7 + Tailwind CSS v4**, with Vitest + Testing Library, ESLint, and Prettier preconfigured.
+A clean, modern starter template: **React 19 + TypeScript (strict) + Vite 8 + Tailwind CSS v4**, with Vitest + Testing Library, ESLint, and Prettier preconfigured.
 
 ## Stack
 
 | Concern     | Choice                                           |
 | ----------- | ------------------------------------------------ |
 | Framework   | React 19                                         |
-| Language    | TypeScript 5.8 (strict)                          |
-| Build / dev | Vite 7 (`@vitejs/plugin-react`)                  |
+| Language    | TypeScript 6 (strict)                            |
+| Build / dev | Vite 8 (`@vitejs/plugin-react`)                  |
 | Styling     | Tailwind CSS v4 (`@tailwindcss/vite`)            |
 | Testing     | Vitest + Testing Library + jsdom                 |
-| Linting     | ESLint 9 (flat config) + react-hooks             |
+| Linting     | ESLint 10 (flat config) + react-hooks            |
 | Formatting  | Prettier (integrated via eslint-config-prettier) |
 
-## Getting started
+## Prerequisites
+
+- Node.js 20.19 or newer
+- [pnpm](https://pnpm.io) 11 or newer (via Corepack: `corepack enable`)
+
+## Setup
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 ## Scripts
 
-| Script                  | Description                              |
-| ----------------------- | ---------------------------------------- |
-| `npm run dev`           | Start the Vite dev server with HMR       |
-| `npm run build`         | Type-check (`tsc -b`) and build for prod |
-| `npm run preview`       | Preview the production build locally     |
-| `npm run lint`          | Lint with ESLint                         |
-| `npm run format`        | Format the codebase with Prettier        |
-| `npm run format:check`  | Check formatting without writing         |
-| `npm run typecheck`     | Type-check without emitting              |
-| `npm test`              | Run the test suite once                  |
-| `npm run test:watch`    | Run tests in watch mode                  |
-| `npm run test:coverage` | Run tests with a coverage report         |
+| Script               | Description                              |
+| -------------------- | ---------------------------------------- |
+| `pnpm dev`           | Start the Vite dev server with HMR       |
+| `pnpm build`         | Type-check (`tsc -b`) and build for prod |
+| `pnpm preview`       | Preview the production build locally     |
+| `pnpm lint`          | Lint with ESLint                         |
+| `pnpm format`        | Format the codebase with Prettier        |
+| `pnpm format:check`  | Check formatting without writing         |
+| `pnpm typecheck`     | Type-check without emitting              |
+| `pnpm test`          | Run the test suite once                  |
+| `pnpm test:watch`    | Run tests in watch mode                  |
+| `pnpm test:coverage` | Run tests with a coverage report         |
 
-## Project structure
+## Project Structure
 
 ```
 src/
@@ -67,10 +72,10 @@ import { Button } from '@/components/Button'
 import { cn } from '@/lib/cn'
 ```
 
-## Recommended additions
+## Recommended Additions
 
-This starter intentionally omits routing, server-state, and global state so you can
-choose per project. Recommended modern pairings:
+This starter intentionally omits routing, server-state, and global state so it stays
+useful for both small and large projects. Add these when the application needs them:
 
 - **Routing** — [TanStack Router](https://tanstack.com/router) (type-safe, file-based)
 - **Server state** — [TanStack Query](https://tanstack.com/query)
@@ -83,5 +88,9 @@ Vitest with a jsdom environment. Global setup (matchers + auto-cleanup) is in
 `src/test/setup.ts`.
 
 ```bash
-npm test
+pnpm test
 ```
+
+## License
+
+MIT
